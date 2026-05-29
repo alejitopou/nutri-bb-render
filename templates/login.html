@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Nutri OMF - Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <main class="login-container">
+        <section class="card login-card">
+            <h1>Nutri OMF</h1>
+            <p>Sistema clínico local para nutriólogos</p>
+
+            {% if error %}
+                <p class="error">{{ error }}</p>
+            {% endif %}
+
+            <form method="POST">
+                <label for="nombre">Nombre del nutriólogo</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Ejemplo: Oscar Mejia" required>
+                <button type="submit">Ingresar</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

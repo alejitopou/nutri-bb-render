@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Nutri OMF - Panel Clínico</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header class="header">
+        <div>
+            <h1>Nutri OMF</h1>
+            <p>Panel clínico local</p>
+        </div>
+        <div class="user-box">
+            <span>Nutriólogo: {{ nutriologo }}</span>
+            <a href="{{ url_for('logout') }}">Cerrar sesión</a>
+        </div>
+    </header>
+
+    <main class="dashboard">
+        <section class="card">
+            <h2>Preregistro antropométrico</h2>
+            <form id="pacienteForm">
+                <label>Nombre del paciente</label>
+                <input type="text" id="nombrePaciente" required>
+
+                <label>Edad</label>
+                <input type="number" id="edadPaciente" required>
+
+                <label>Peso en kg</label>
+                <input type="number" id="pesoPaciente" step="0.01" required>
+
+                <label>Altura en metros</label>
+                <input type="number" id="alturaPaciente" step="0.01" required>
+
+                <button type="submit">Guardar paciente</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Consulta del día</h2>
+            <form id="consultaForm">
+                <label>Paciente registrado</label>
+                <select id="pacienteSelect" required>
+                    <option value="">Seleccione un paciente</option>
+                </select>
+
+                <label>Fecha</label>
+                <input type="date" id="fechaConsulta" required>
+
+                <label>Hora</label>
+                <input type="time" id="horaConsulta" required>
+
+                <label>Evolución del paciente</label>
+                <textarea id="evolucion" required></textarea>
+
+                <label>Plan de alimentación</label>
+                <textarea id="plan" required></textarea>
+
+                <button type="submit">Guardar consulta</button>
+            </form>
+        </section>
+
+        <section class="card full">
+            <h2>Pacientes registrados</h2>
+            <div id="listaPacientes"></div>
+        </section>
+
+        <section class="card full">
+            <h2>Historial vivo y cronológico</h2>
+            <div id="historialConsultas"></div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
